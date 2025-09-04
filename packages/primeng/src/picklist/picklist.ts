@@ -724,6 +724,18 @@ export class PickList extends BaseComponent implements AfterContentInit {
      */
     @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
 
+    /**
+     * Callback to invoke when the source list is changed
+     * @param {any[]} event - New value of the source list.
+     */
+    @Output() sourceChange: EventEmitter<any[]> = new EventEmitter<any[]>();
+
+    /**
+     * Callback to invoke when the target list is changed
+     * @param {any[]} event - New value of the target list.
+     */
+    @Output() targetChange: EventEmitter<any[]> = new EventEmitter<any[]>();
+
     @ViewChild('sourcelist') listViewSourceChild: Listbox;
 
     @ViewChild('targetlist') listViewTargetChild: Listbox;
@@ -1199,6 +1211,8 @@ export class PickList extends BaseComponent implements AfterContentInit {
     triggerChangeDetection() {
         this.source = [...this.source];
         this.target = [...this.target];
+        this.sourceChange.emit(this.source);
+        this.targetChange.emit(this.target);
     }
 
     moveUp(listElement: any, list: any[], selectedItems: any[], callback: EventEmitter<any>, listType: number) {

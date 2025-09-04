@@ -64,8 +64,8 @@ export class FilterDoc {
 
     code: Code = {
         basic: `<p-picklist
-    [source]="sourceProducts"
-    [target]="targetProducts"
+    [(source)]="sourceProducts"
+    [(target)]="targetProducts"
     [dragdrop]="true"
     [responsive]="true"
     filterBy="name"
